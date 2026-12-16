@@ -1,12 +1,44 @@
-# CPG Channel Research Skill
+# CPG Research OS
 
-A natural-language Codex workflow for evidence-based brand and referral-channel research across consumer packaged goods categories.
+**An evidence-native category intelligence and prospect discovery system for consumer brands.**
 
-Included presets: coffee, pet food, and tea. The repository contains no API keys, CRM records, customer data, or private research output.
+CPG Research OS turns a category name into a governed research program: it maps the market's discovery architecture, surfaces category-specific channels, validates sources, resolves entities across channels, evaluates packaging fit and commercial triggers, and carries approved results into an operational research system—all through natural-language conversation.
+
+It is designed for teams that need more than a scraped list. Every channel has an explicit boundary, every judgment is source-grounded, every research plan passes a human approval gate, and every formal run ends on reproducible coverage or measured saturation rather than an arbitrary row target.
+
+Included category models: coffee, pet food, and tea. The architecture supports additional CPG categories without copying coffee-specific assumptions. The public repository contains no credentials, CRM records, customer data, or private research output.
+
+## Core capabilities
+
+- **Category Intelligence Layer** — translates a product category into target products, exclusions, packaging-fit logic, commercial signals, and a prioritized research thesis.
+- **Adaptive Channel Architecture** — combines reusable discovery patterns with a mandatory scan for category-native channels such as regulatory registries, certification ecosystems, professional recommendation networks, specialist distributors, buying groups, awards, subscriptions, laboratories, and associations.
+- **Source Reconnaissance** — verifies that proposed sources exist, samples their relevance, estimates incremental yield and overlap, and records access, freshness, geographic, and cost constraints before scale-up.
+- **Human-Governed Execution** — presents the research strategy first, records explicit approval, and rejects unapproved or materially changed plans.
+- **Evidence-Native Entity Resolution** — separates discovery evidence, official product evidence, packaging evidence, recent signals, and unresolved questions while deduplicating brands across channels.
+- **Packaging Opportunity Engine** — detects observable triggers such as label-to-custom conversion, new or seasonal SKUs, low-MOQ launches, format changes, certification updates, expansion, and packaging standardization.
+- **Coverage-Based Completion** — closes finite sources by exhaustion and open-ended sources by declared saturation rules; “20 companies” is treated as a pilot, not completion.
+- **Operational Handoff** — produces channel-level outputs, cross-channel dedupe, decision-ready summaries, and an optional governed Lark/Feishu write path.
+- **Safety and Cost Controls** — paid enrichment, personal contact data, CRM contacts, and outreach remain separately authorized stages.
+
+## System architecture
+
+```text
+Natural-language request
+        ↓
+Category & Special-Channel Intelligence
+        ↓
+Human Review / Approval Gate
+        ↓
+Multi-Channel Research Orchestration
+        ↓
+Evidence, Grading & Packaging Opportunity
+        ↓
+Cross-Channel Resolution and Optional Lark Handoff
+```
 
 中文用户请先阅读：[三句话使用教程](docs/zh-CN-tutorial.md)。
 
-## Simplest usage
+## The entire user experience
 
 Talk to Codex normally:
 
@@ -26,9 +58,9 @@ When the research is complete, optionally say:
 把结果写入飞书。
 ```
 
-The `$cpg-research` front door handles planning, approval records, and execution. Users do not need to edit YAML or run commands in the normal workflow.
+The `$cpg-research` front door handles channel intelligence, approval records, orchestration, and handoff. Users do not need to edit YAML, manage channel IDs, or run commands in the normal workflow.
 
-## Install
+## Installation
 
 ```bash
 git clone https://github.com/haoylai11-dotcom/cpg-channel-research-skill.git
@@ -38,7 +70,11 @@ cp -R cpg-channel-research-skill/cpg-category-planner ~/.codex/skills/
 cp -R cpg-channel-research-skill/cpg-research ~/.codex/skills/
 ```
 
-Restart Codex and talk to `$cpg-research`. The planner and executor remain internal building blocks and advanced interfaces.
+Restart Codex and talk to `$cpg-research`. The planning and execution skills remain modular internal layers for advanced users and maintainers.
+
+## Advanced and developer usage
+
+Everything below is optional. Ordinary users can stop after installation and use natural language.
 
 ## Plan a new category before execution
 

@@ -3,7 +3,9 @@ name: cpg-research
 description: Natural-language front door for planning and running CPG category research. Use when a user says they want to research a product category, find brands or channels, review a channel plan, start an approved full run, or write approved results to Lark. Hide YAML and CLI mechanics unless the user asks for technical details.
 ---
 
-# CPG Research
+# CPG Research OS
+
+Operate an evidence-native category intelligence and prospect discovery system through natural conversation. Internally preserve rigorous source validation, approval, entity resolution, channel completion, and authorization boundaries; externally keep the user experience simple.
 
 Let the user operate the research workflow through ordinary conversation. Do not make them manage commands, YAML, channel IDs, file paths, or approval fields unless they ask.
 
