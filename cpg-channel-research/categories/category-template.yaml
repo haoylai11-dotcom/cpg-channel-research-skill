@@ -16,6 +16,10 @@ qualifying_packaging:
   - mailer box
   - paper bag
 packaging_opportunities: []
+special_channel_review:
+  conclusion: ""
+  lenses_checked: []
+  omitted_candidates: []
 run_order: []
 channels: {}
 

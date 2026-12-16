@@ -29,6 +29,10 @@ packaging_opportunities:
   - subscription mailer box
   - certification or award packaging update
   - package-size change
+special_channel_review:
+  conclusion: legacy_preset
+  lenses_checked: []
+  omitted_candidates: []
 run_order: ["07", "09", "10", "11", "03", "04", "05", "06", "08"]
 channels:
   "03": {name: marketplaces, role: brand_discovery, boundary: "Declared tea marketplace categories and fixed searches", completion: "Exhaust accessible pages or three comparable batches below 2% qualified-new rate"}

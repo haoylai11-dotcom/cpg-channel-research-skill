@@ -31,6 +31,10 @@ packaging_opportunities:
   - subscription or bundle mailer box
   - award, certification, or regulatory-label update
   - retail-chain expansion requiring packaging consistency
+special_channel_review:
+  conclusion: legacy_preset
+  lenses_checked: []
+  omitted_candidates: []
 run_order: ["07", "09", "10", "11", "03", "04", "05", "06", "08"]
 channels:
   "03": {name: marketplaces, role: brand_discovery, boundary: "Declared pet-food and pet-supplies marketplace category pages plus fixed searches", completion: "Exhaust accessible pages or three comparable batches below 2% qualified-new rate"}

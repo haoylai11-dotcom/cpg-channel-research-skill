@@ -17,9 +17,10 @@ Include:
 3. Packaging Opportunity signals;
 4. source landscape with evidence links;
 5. recommended channels, boundaries, completion rules, run order, and refresh cadence;
-6. omitted channels and reasons;
-7. estimated yield, overlap, access/cost risk, and human decisions;
-8. explicit approval checklist.
+6. a dedicated `特殊渠道扫描` section containing checked lenses, queries, special-channel candidates, uniqueness evidence, and include/omit decisions;
+7. omitted channels and reasons;
+8. estimated yield, overlap, access/cost risk, and human decisions;
+9. explicit approval checklist.
 
 ## `category.draft.yaml`
 
@@ -34,6 +35,22 @@ approval:
 ```
 
 Do not set `status: approved`. The execution runner rejects drafts.
+
+Every category-specific channel included in `channels` must carry:
+
+```yaml
+channel_origin: category_specific
+why_unique: "Why generic channels do not cover this population"
+```
+
+Also add a top-level audit list:
+
+```yaml
+special_channel_review:
+  conclusion: "found | none_found"
+  lenses_checked: []
+  omitted_candidates: []
+```
 
 ## Approval handoff
 

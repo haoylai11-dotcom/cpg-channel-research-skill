@@ -39,7 +39,7 @@ done
 command -v codex >/dev/null 2>&1 || { echo "Codex CLI was not found on PATH." >&2; exit 127; }
 
 workspace=$(CDPATH= cd -- "$workspace" && pwd)
-prompt="Use \$cpg-category-planner to research and propose the channel strategy for the CPG category '$category' in '$geography'. Verify proposed sources with links and use only small reconnaissance samples. Produce channel-plan.md, category.draft.yaml with approval.status=draft, and source-reconnaissance.csv under the workspace category-plans directory. Do not run full lists, write Lark, use paid APIs, collect personal contact data, create CRM contacts, or start outreach. Stop after presenting the plan for human approval."
+prompt="Use \$cpg-category-planner to research and propose the channel strategy for the CPG category '$category' in '$geography'. Verify proposed sources with links and use only small reconnaissance samples. You must perform the Special Channel Scan from references/planning-method.md and explicitly determine whether this category has discovery channels beyond the reusable framework. Include approved candidates as category_specific channels with their own boundaries and completion rules; document checked lenses and omitted candidates even when none qualify. Produce channel-plan.md, category.draft.yaml with approval.status=draft, and source-reconnaissance.csv under the workspace category-plans directory. Do not run full lists, write Lark, use paid APIs, collect personal contact data, create CRM contacts, or start outreach. Stop after presenting the plan for human approval."
 
 if [[ "$dry_run" == true ]]; then
   printf 'Workspace: %s\nPrompt: %s\n' "$workspace" "$prompt"

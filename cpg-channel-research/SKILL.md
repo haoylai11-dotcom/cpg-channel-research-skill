@@ -25,6 +25,7 @@ Before discovery or grading, read [references/research-policy.md](references/res
 ## Shared workflow
 
 1. Load and validate the category contract: target products, non-targets, qualifying packaging, channel definitions, declared sources/search sets, completion rules, and packaging-opportunity signals.
+   Require a completed `special_channel_review`; approved category-specific channel IDs are first-class channels and must not be dropped merely because they are outside the reusable numbering scheme.
 2. Read existing category overview, channel records, and run summary when available. Preserve declared boundaries and human edits.
 3. Cache existing records and cross-channel dedupe keys. Prefer normalized official domain; use normalized entity name only as a marked weak fallback.
 4. Discover entities inside each declared channel boundary. Record the discovery URL and only the smallest verifiable claim. Directory inclusion and social relationships are not growth or commercial-relationship proof.

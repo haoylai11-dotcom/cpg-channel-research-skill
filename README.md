@@ -31,7 +31,7 @@ category-plans/<category>/category.draft.yaml
 category-plans/<category>/source-reconnaissance.csv
 ```
 
-Review the plan, sources, boundaries, costs, packaging definition, and omitted channels. If approved, update its YAML approval block:
+Review the plan, sources, boundaries, costs, packaging definition, omitted channels, and the mandatory special-channel scan. The planner must explicitly test category-native paths such as regulatory/certification databases, professional recommendation networks, vertical distributors, buying groups, specialist awards/review platforms, subscription boxes, associations, labs, and other category-specific ecosystems. If approved, update its YAML approval block:
 
 ```yaml
 approval:

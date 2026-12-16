@@ -81,6 +81,17 @@ if ! awk '
   exit 3
 fi
 
+if ! awk '
+  /^special_channel_review:[[:space:]]*$/ { in_review=1; next }
+  in_review && /^[^[:space:]]/ { in_review=0 }
+  in_review && /^[[:space:]]+conclusion:[[:space:]]*"?(found|none_found|legacy_preset)"?([[:space:]]*#.*)?$/ { reviewed=1 }
+  END { exit reviewed ? 0 : 1 }
+' "$config"; then
+  echo "Special-channel review is missing: $config" >&2
+  echo "Run cpg-category-planner and record conclusion as found or none_found before approval." >&2
+  exit 4
+fi
+
 if [[ "$write_lark" == true ]]; then
   destination_instruction="The user explicitly selected live Lark write mode. Validate the workspace .env and schema mapping, finish all local computation, perform a dry-run, batch-write company/partner research rows only, and do one aggregate readback. Do not create CRM contacts."
 else
