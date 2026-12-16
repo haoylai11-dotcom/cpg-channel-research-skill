@@ -4,6 +4,8 @@ A configurable Codex skill for evidence-based brand and referral-channel researc
 
 Included presets: coffee, pet food, and tea. The repository contains no API keys, CRM records, customer data, or private research output.
 
+中文用户请先阅读：[完整中文教程](docs/zh-CN-tutorial.md)。
+
 ## Install
 
 ```bash
