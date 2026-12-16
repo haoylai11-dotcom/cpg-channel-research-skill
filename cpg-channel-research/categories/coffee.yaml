@@ -1,0 +1,38 @@
+schema_version: 1
+category: coffee
+display_name: Coffee
+target_products:
+  - packaged roasted coffee
+  - coffee beans and ground coffee
+  - instant and single-serve coffee
+  - coffee-adjacent packaged products when explicitly selected
+non_targets:
+  - cafe with no own packaged retail line
+  - reseller with no own brand
+qualifying_packaging:
+  - non-spouted flexible pouch
+  - flat-bottom bag
+  - flat pouch
+  - stick pack
+  - folding carton
+  - mailer box
+  - paper bag
+packaging_opportunities:
+  - plain bag plus label to custom printed bag
+  - printed-bag price comparison
+  - new or seasonal SKU with low MOQ
+  - expansion or new store requiring packaging consistency
+  - award or certification packaging update
+  - package-size change
+run_order: ["07", "09", "10", "11", "03", "04", "05", "06", "08"]
+channels:
+  "03": {name: marketplace, role: brand_discovery, boundary: "Selected coffee and tea category pages plus fixed keyword searches", completion: "Exhaust accessible pages or three comparable batches below 2% qualified-new rate"}
+  "04": {name: co_manufacturers, role: partner, boundary: "Coffee co-packer, contract-roasting, toll-roasting, and private-label directories/searches", completion: "All sources run and two consecutive batches with no valid new partner or evidenced client"}
+  "05": {name: shared_roasting, role: partner_and_member_discovery, boundary: "Declared shared-kitchen, incubator, shared-roastery, co-roasting, and member sources", completion: "All sources processed and two consecutive batches with no valid new entity"}
+  "06": {name: green_coffee_importers, role: partner_and_customer_discovery, boundary: "Declared importer directories plus customer, education, event, and partner pages", completion: "Sources exhausted and two customer-expansion batches below 2% qualified-new rate"}
+  "07": {name: roaster_directories, role: brand_discovery, boundary: "Declared directories, regions, and all accessible pagination/alphabet ranges", completion: "Every bounded record resolved"}
+  "08": {name: packaging_designers, role: partner_and_client_discovery, boundary: "Declared portfolio archives and fixed coffee/tea/CPG packaging searches", completion: "Sources exhausted and two consecutive batches with no new evidenced designer or client"}
+  "09": {name: trade_shows, role: brand_and_partner_discovery, boundary: "Full official exhibitor directory for each named show and year", completion: "Every listed exhibitor resolved"}
+  "10": {name: regional_signals, role: brand_discovery, boundary: "Declared geographies, directories, media, markets, retailers, awards, and expansion sources", completion: "Sources exhausted and three comparable batches below 2% qualified-new rate"}
+  "11": {name: social_seeds, role: candidate_discovery, boundary: "Declared parent accounts, relationship types and limits, maximum L2", completion: "Declared sample processed and three comparable batches below 2% qualified-new rate"}
+

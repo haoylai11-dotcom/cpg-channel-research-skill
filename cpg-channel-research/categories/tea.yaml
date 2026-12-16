@@ -1,0 +1,39 @@
+schema_version: 1
+category: tea
+display_name: Tea
+target_products:
+  - loose-leaf tea
+  - tea bags and sachets
+  - powdered tea and matcha
+  - tea gift and sampler products
+non_targets:
+  - tea shop or cafe with no own packaged retail line
+  - reseller with no own brand
+qualifying_packaging:
+  - non-spouted flexible pouch
+  - flat-bottom bag
+  - flat pouch
+  - stick pack
+  - folding carton
+  - mailer box
+  - paper bag
+packaging_opportunities:
+  - plain pouch plus label to custom printed pouch
+  - new blend or seasonal assortment with low MOQ
+  - sachet or stick-pack launch
+  - sampler or gift folding carton
+  - subscription mailer box
+  - certification or award packaging update
+  - package-size change
+run_order: ["07", "09", "10", "11", "03", "04", "05", "06", "08"]
+channels:
+  "03": {name: marketplaces, role: brand_discovery, boundary: "Declared tea marketplace categories and fixed searches", completion: "Exhaust accessible pages or three comparable batches below 2% qualified-new rate"}
+  "04": {name: tea_co_packers, role: partner, boundary: "Tea blending, sachet, private-label, and contract-packaging directories/searches", completion: "All sources run and two consecutive batches with no valid new partner or evidenced client"}
+  "05": {name: shared_production, role: partner_and_member_discovery, boundary: "Declared commercial kitchens, tea incubators, blending/packing spaces, and member sources", completion: "All sources processed and two consecutive batches with no valid new entity"}
+  "06": {name: tea_importers_and_ingredients, role: partner_and_customer_discovery, boundary: "Declared tea importer, ingredient, association, customer, education, and partner pages", completion: "Sources exhausted and two customer-expansion batches below 2% qualified-new rate"}
+  "07": {name: tea_brand_directories, role: brand_discovery, boundary: "Declared tea directories, retailer assortments, regions, and accessible pagination", completion: "Every bounded brand resolved"}
+  "08": {name: packaging_designers, role: partner_and_client_discovery, boundary: "Declared portfolio archives and fixed tea/CPG packaging searches", completion: "Sources exhausted and two consecutive batches with no new evidenced designer or client"}
+  "09": {name: tea_trade_shows, role: brand_and_partner_discovery, boundary: "Full official exhibitor directory for each named tea or specialty-food show and year", completion: "Every listed exhibitor resolved"}
+  "10": {name: regional_and_growth_signals, role: brand_discovery, boundary: "Declared regions, media, retailers, awards, accelerators, launches, and expansions", completion: "Sources exhausted and three comparable batches below 2% qualified-new rate"}
+  "11": {name: social_seeds, role: candidate_discovery, boundary: "Declared tea retailers, media, shows, competitors, relationship types and limits, maximum L2", completion: "Declared sample processed and three comparable batches below 2% qualified-new rate"}
+

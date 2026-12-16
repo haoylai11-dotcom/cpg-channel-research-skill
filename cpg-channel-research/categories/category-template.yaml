@@ -1,0 +1,17 @@
+schema_version: 1
+category: replace-me
+display_name: Replace Me
+target_products: []
+non_targets: []
+qualifying_packaging:
+  - non-spouted flexible pouch
+  - flat-bottom bag
+  - flat pouch
+  - stick pack
+  - folding carton
+  - mailer box
+  - paper bag
+packaging_opportunities: []
+run_order: []
+channels: {}
+

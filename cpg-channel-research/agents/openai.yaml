@@ -1,0 +1,5 @@
+interface:
+  display_name: "CPG Channel Research"
+  short_description: "Run configurable CPG research channels to completion"
+  default_prompt: "Use $cpg-channel-research with the appropriate category preset to run or audit all research channels and produce a reproducible result."
+

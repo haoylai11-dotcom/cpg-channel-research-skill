@@ -1,0 +1,41 @@
+schema_version: 1
+category: pet-food
+display_name: Pet Food and Treats
+target_products:
+  - dry pet food
+  - freeze-dried or air-dried pet food
+  - pet treats and chews
+  - pet supplements sold as packaged consumer products
+non_targets:
+  - veterinary clinic with no own packaged line
+  - grooming, training, boarding, or walking service
+  - pet retailer reselling third-party brands only
+  - B2B ingredient supplier without a consumer brand
+qualifying_packaging:
+  - non-spouted flexible pouch
+  - flat-bottom bag
+  - flat pouch
+  - stick pack
+  - folding carton
+  - mailer box
+  - paper bag
+packaging_opportunities:
+  - plain bag plus label to custom printed bag
+  - large pack to trial or sample size
+  - new flavor, protein, or functional formula with low MOQ
+  - freeze-dried, raw, or treat product needing barrier upgrade
+  - subscription or bundle mailer box
+  - award, certification, or regulatory-label update
+  - retail-chain expansion requiring packaging consistency
+run_order: ["07", "09", "10", "11", "03", "04", "05", "06", "08"]
+channels:
+  "03": {name: marketplaces, role: brand_discovery, boundary: "Declared pet-food and pet-supplies marketplace category pages plus fixed searches", completion: "Exhaust accessible pages or three comparable batches below 2% qualified-new rate"}
+  "04": {name: pet_food_manufacturers, role: partner, boundary: "Pet food and treat co-manufacturer, private-label, extrusion, baking, freeze-dry, and contract-packaging directories/searches", completion: "All sources run and two consecutive batches with no valid new partner or evidenced client"}
+  "05": {name: shared_production_and_incubators, role: partner_and_member_discovery, boundary: "Declared commercial kitchens, food incubators, pilot plants, and small-batch pet-food production sources", completion: "All selected sources processed and two consecutive batches with no valid new entity"}
+  "06": {name: ingredient_ecosystem, role: partner_and_customer_discovery, boundary: "Declared pet-nutrition ingredient, functional ingredient, distributor, association, customer, and partner pages", completion: "Sources exhausted and two customer-expansion batches below 2% qualified-new rate"}
+  "07": {name: brand_directories_and_retailers, role: brand_discovery, boundary: "Declared pet brand directories and retailer brand assortments with accessible pagination", completion: "Every bounded brand resolved"}
+  "08": {name: packaging_designers, role: partner_and_client_discovery, boundary: "Declared portfolio archives and fixed pet-food/CPG packaging searches", completion: "Sources exhausted and two consecutive batches with no new evidenced designer or client"}
+  "09": {name: pet_trade_shows, role: brand_and_partner_discovery, boundary: "Full official exhibitor directory for each named pet-industry show and year", completion: "Every listed exhibitor resolved"}
+  "10": {name: regional_and_growth_signals, role: brand_discovery, boundary: "Declared regions, independent pet retailers, media, awards, accelerators, launches, funding, and expansion sources", completion: "Sources exhausted and three comparable batches below 2% qualified-new rate"}
+  "11": {name: social_seeds, role: candidate_discovery, boundary: "Declared pet retailers, industry media, shows, competitors, relationship types and limits, maximum L2", completion: "Declared sample processed and three comparable batches below 2% qualified-new rate"}
+
