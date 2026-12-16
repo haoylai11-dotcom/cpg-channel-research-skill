@@ -1,8 +1,8 @@
 # CPG Research OS
 
-**An evidence-native category intelligence and prospect discovery system for consumer brands.**
+**Dylign's evidence-native category intelligence and packaging prospect discovery system.**
 
-CPG Research OS turns a category name into a governed research program: it maps the market's discovery architecture, surfaces category-specific channels, validates sources, resolves entities across channels, evaluates packaging fit and commercial triggers, and carries approved results into an operational research system—all through natural-language conversation.
+CPG Research OS is built for Dylign's packaging BD workflow. It turns a category name into a governed research program by first verifying Dylign's current sellable packaging, mapping how that category is actually packaged, and defining the primary and secondary target accounts at their intersection. It then maps the market's discovery architecture, surfaces category-specific channels, validates sources, resolves entities across channels, evaluates packaging fit and commercial triggers, and carries approved results into an operational research system—all through natural-language conversation.
 
 It is designed for teams that need more than a scraped list. Every channel has an explicit boundary, every judgment is source-grounded, every research plan passes a human approval gate, and every formal run ends on reproducible coverage or measured saturation rather than an arbitrary row target.
 
