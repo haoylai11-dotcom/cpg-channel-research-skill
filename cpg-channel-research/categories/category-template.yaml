@@ -5,6 +5,15 @@ approval:
   approved_at: ""
 category: replace-me
 display_name: Replace Me
+dylign_capability_snapshot:
+  verified_at: ""
+  sources: []
+  packaging_formats: []
+target_account_profile:
+  primary: []
+  secondary: []
+  channel_partners: []
+  non_targets: []
 target_products: []
 non_targets: []
 qualifying_packaging:

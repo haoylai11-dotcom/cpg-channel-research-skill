@@ -12,15 +12,17 @@ source-reconnaissance.csv
 
 Include:
 
-1. category and target definition;
-2. packaging-fit definition;
-3. Packaging Opportunity signals;
-4. source landscape with evidence links;
-5. recommended channels, boundaries, completion rules, run order, and refresh cadence;
-6. a dedicated `特殊渠道扫描` section containing checked lenses, queries, special-channel candidates, uniqueness evidence, and include/omit decisions;
-7. omitted channels and reasons;
-8. estimated yield, overlap, access/cost risk, and human decisions;
-9. explicit approval checklist.
+1. verified Dylign capability snapshot, source links, and verification date;
+2. category packaging landscape and capability-fit matrix;
+3. primary TA, secondary TA, channel partners, and non-target definition;
+4. packaging-fit definition;
+5. Packaging Opportunity signals;
+6. source landscape with evidence links;
+7. recommended channels, boundaries, completion rules, run order, and refresh cadence;
+8. a dedicated `特殊渠道扫描` section containing checked lenses, queries, special-channel candidates, uniqueness evidence, and include/omit decisions;
+9. omitted channels and reasons;
+10. estimated yield, overlap, access/cost risk, and human decisions;
+11. explicit approval checklist.
 
 ## `category.draft.yaml`
 
@@ -32,6 +34,20 @@ approval:
   status: draft
   approved_by: ""
   approved_at: ""
+```
+
+Also include a sourced capability and TA contract:
+
+```yaml
+dylign_capability_snapshot:
+  verified_at: "YYYY-MM-DD"
+  sources: []
+  packaging_formats: []
+target_account_profile:
+  primary: []
+  secondary: []
+  channel_partners: []
+  non_targets: []
 ```
 
 Do not set `status: approved`. The execution runner rejects drafts.

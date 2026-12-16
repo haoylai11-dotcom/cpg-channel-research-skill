@@ -5,6 +5,36 @@ approval:
   approved_at: "2026-12-16"
 category: pet-food
 display_name: Pet Food and Treats
+dylign_capability_snapshot:
+  verified_at: "2026-12-16"
+  sources:
+    - https://dylign.com/products
+    - https://dylign.com/products/custom-flat-bottom-pouches
+    - https://dylign.com/faq
+  packaging_formats:
+    - custom stand-up pouch
+    - custom flat-bottom pouch
+    - custom flat pouch
+    - custom stick pack
+    - custom mailer box
+    - custom folding carton
+    - custom retail shopping bag
+target_account_profile:
+  primary:
+    - growing pet food and treat brands whose main retail products use stand-up, flat-bottom, or flat flexible pouches
+    - freeze-dried, air-dried, dry treat, topper, powder, or supplement brands using resealable or high-barrier dry-product pouches
+    - brands launching trial sizes, single-serve supplements, or functional powders that can use flat pouches or stick packs
+  secondary:
+    - brands with incompatible primary packs but an evidenced consumer-facing folding carton, variety box, subscription mailer, or planned format extension
+    - brands with observable new-SKU, size-change, retail-expansion, sustainability, or packaging-refresh signals that could create a verified Dylign format opportunity
+  channel_partners:
+    - pet food and treat co-manufacturers
+    - pet nutrition formulators and testing partners
+    - pet specialty distributors and independent-retail buying networks
+  non_targets:
+    - wet food brands selling only cans, rigid trays, tubs, bottles, or spouted pouches with no evidenced qualifying outer pack or format transition
+    - frozen or refrigerated products whose verified packaging requirements are not supported by a current Dylign product page
+    - pet accessories, services, retailers without own-brand packaged food, and ingredient-only B2B suppliers
 target_products:
   - dry pet food
   - freeze-dried or air-dried pet food

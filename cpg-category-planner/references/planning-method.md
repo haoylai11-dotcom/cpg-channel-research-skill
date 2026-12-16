@@ -1,5 +1,18 @@
 # Category planning method
 
+## Capability-to-category fit comes first
+
+Before channel research, verify Dylign's current catalog using `dylign-capabilities.md`. Then map the category's common primary and consumer-facing outer packaging. Compare observed requirements with verified Dylign formats and features; do not assume technical suitability from the package name alone.
+
+Produce a target-account definition that answers:
+
+- Which product subcategories already use packaging Dylign currently sells?
+- Which current formats are a direct fit, an outer-pack fit, a plausible evidenced transition opportunity, unsupported, or unknown?
+- What product, packaging, launch, retail, size, sustainability, or growth signals make a company commercially relevant now?
+- Which brands should be primary TA, secondary TA, channel partners, or explicit non-targets?
+
+The category's channel plan and qualification rules must follow this TA definition. Broad category membership alone is not enough.
+
 ## What to investigate
 
 - Product boundary: own-brand physical consumer products and explicit non-targets.
@@ -8,7 +21,7 @@
 - Event discovery: current official exhibitor directories for category-relevant shows.
 - Signal discovery: launches, awards, certifications, funding, retail entry, expansions, new facilities, seasonal SKUs, and package-size changes.
 - Social discovery: category media, retailers, associations, shows, competitors, and relationship types with declared sample limits.
-- Packaging: qualifying primary/outer formats and observable opportunity triggers.
+- Packaging: common category formats, verified Dylign fit, qualifying primary/outer formats, and observable opportunity triggers.
 
 ## Mandatory Special Channel Scan
 
