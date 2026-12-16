@@ -36,7 +36,7 @@ Evidence, Grading & Packaging Opportunity
 Cross-Channel Resolution and Optional Lark Handoff
 ```
 
-中文用户请先阅读：[三句话使用教程](docs/zh-CN-tutorial.md)。
+中文用户请先阅读：[三句话使用教程](docs/zh-CN-tutorial.md)。需要连接多维表格时，请阅读：[写入飞书完整教程](docs/zh-CN-lark-guide.md)。
 
 ## The entire user experience
 
