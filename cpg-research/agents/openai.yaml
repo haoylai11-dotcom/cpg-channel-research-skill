@@ -1,0 +1,5 @@
+interface:
+  display_name: "CPG Research"
+  short_description: "Plan, approve, and run CPG research by conversation"
+  default_prompt: "Use $cpg-research to help me research a CPG category. Start with a concise channel plan, wait for my approval, then run the approved research without making me manage technical files."
+

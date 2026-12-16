@@ -1,10 +1,32 @@
 # CPG Channel Research Skill
 
-A configurable Codex skill for evidence-based brand and referral-channel research across consumer packaged goods categories. Category YAML files define target products, non-targets, packaging fit, opportunity signals, channel boundaries, run order, and completion rules.
+A natural-language Codex workflow for evidence-based brand and referral-channel research across consumer packaged goods categories.
 
 Included presets: coffee, pet food, and tea. The repository contains no API keys, CRM records, customer data, or private research output.
 
-中文用户请先阅读：[完整中文教程](docs/zh-CN-tutorial.md)。
+中文用户请先阅读：[三句话使用教程](docs/zh-CN-tutorial.md)。
+
+## Simplest usage
+
+Talk to Codex normally:
+
+```text
+我想调研美国宠物食品这个品类。
+```
+
+Codex first researches the ordinary and category-special channels and shows a concise plan. If it looks right, reply:
+
+```text
+可以，按这个计划开始跑。
+```
+
+When the research is complete, optionally say:
+
+```text
+把结果写入飞书。
+```
+
+The `$cpg-research` front door handles planning, approval records, and execution. Users do not need to edit YAML or run commands in the normal workflow.
 
 ## Install
 
@@ -13,9 +35,10 @@ git clone https://github.com/haoylai11-dotcom/cpg-channel-research-skill.git
 mkdir -p ~/.codex/skills
 cp -R cpg-channel-research-skill/cpg-channel-research ~/.codex/skills/
 cp -R cpg-channel-research-skill/cpg-category-planner ~/.codex/skills/
+cp -R cpg-channel-research-skill/cpg-research ~/.codex/skills/
 ```
 
-Restart Codex. Use `$cpg-category-planner` to design a new category, then `$cpg-channel-research` to execute an approved plan.
+Restart Codex and talk to `$cpg-research`. The planner and executor remain internal building blocks and advanced interfaces.
 
 ## Plan a new category before execution
 
@@ -114,6 +137,7 @@ The public release supplies the agent workflow and batching contract. A live des
 
 - `cpg-channel-research/SKILL.md` — generic skill entry point
 - `cpg-category-planner/SKILL.md` — pre-research channel planning and approval gate
+- `cpg-research/SKILL.md` — natural-language front door for ordinary users
 - `cpg-channel-research/categories/` — category contracts
 - `cpg-channel-research/references/channel-framework.md` — reusable channel types
 - `cpg-channel-research/references/research-policy.md` — evidence, grading, routing, and safety
