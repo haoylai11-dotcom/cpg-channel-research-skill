@@ -12,7 +12,7 @@ Before research or grading, read [references/research-policy.md](references/rese
 ## Choose the mode
 
 - For one channel, read only its section in [references/channels.md](references/channels.md).
-- For a formal multi-channel run or completion audit, read all of [references/channels.md](references/channels.md).
+- For a formal multi-channel run, completion audit, or “run all channels” request, read [references/full-run.md](references/full-run.md) and all of [references/channels.md](references/channels.md). Continue across channels without asking for channel-by-channel confirmation.
 - Before changing Lark tables, fields, views, or promotion logic, read [references/lark-workflow.md](references/lark-workflow.md).
 - When adapting the method to tea or another CPG category, read [references/category-porting.md](references/category-porting.md).
 
@@ -48,4 +48,8 @@ Use `定期更新` for sources that change over time. Do not imply permanent com
 - Do all local matching, dedupe, validation, and dry-run work before any batch write.
 - Never overwrite human fields or already-sent workflow state.
 - Report API calls, paid credits, counts, limitations, and remaining human decisions.
+
+## One-command runner
+
+The installed skill includes `scripts/run_all_channels.sh`. It starts a complete 03–11 run in the chosen workspace. Live Lark writes are opt-in with `--write-lark`; paid enrichment, personal contact lookup, CRM contact creation, and outreach remain outside the run.
 

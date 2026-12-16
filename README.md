@@ -20,6 +20,30 @@ Restart Codex, then invoke it with a request such as:
 Use $coffee-channel-research to run channel 08 packaging-designer research.
 ```
 
+## Run every channel with one command
+
+From the cloned repository, run:
+
+```bash
+./run-all.sh /path/to/your/research-workspace
+```
+
+This runs channels 03–11 continuously, performs cross-channel deduplication and packaging-opportunity analysis, and writes dated local, import-ready files. It does not stop after an arbitrary number of rows or ask for approval between channels.
+
+To opt in to a final batched write to the Lark tables configured in the workspace `.env`:
+
+```bash
+./run-all.sh --write-lark /path/to/your/research-workspace
+```
+
+The `--write-lark` flag authorizes only the final company/partner table write. Paid enrichment, personal contact lookup, CRM contact creation, and outreach remain excluded.
+
+If the repository was deleted after installation, call the installed runner directly:
+
+```bash
+~/.codex/skills/coffee-channel-research/scripts/run_all_channels.sh /path/to/your/research-workspace
+```
+
 ## Configuration
 
 The skill works without external APIs and can produce local CSV/TSV output. To connect your own Lark Bitable or optional enrichment providers:
@@ -46,6 +70,8 @@ The Lark international endpoint defaults to `https://open.larksuite.com`. Table 
 - `coffee-channel-research/references/research-policy.md` — evidence, grading, routing, and safety rules
 - `coffee-channel-research/references/lark-workflow.md` — optional Bitable schema and batching workflow
 - `coffee-channel-research/references/category-porting.md` — adapting the method to tea or another CPG category
+- `coffee-channel-research/references/full-run.md` — autonomous 03–11 orchestration and output contract
+- `coffee-channel-research/scripts/run_all_channels.sh` — one-command runner
 
 ## License
 
