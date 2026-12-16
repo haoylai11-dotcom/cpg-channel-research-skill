@@ -1,0 +1,5 @@
+interface:
+  display_name: "Coffee Channel Research"
+  short_description: "Run evidence-based coffee channel research to completion"
+  default_prompt: "Use $coffee-channel-research to run or audit a coffee research channel and record a reproducible completion result."
+
