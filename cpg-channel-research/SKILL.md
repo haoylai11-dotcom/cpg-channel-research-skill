@@ -13,7 +13,7 @@ Before discovery or grading, read [references/research-policy.md](references/res
 
 - Use an existing preset from `categories/` when it matches the requested category.
 - If a user supplies another YAML file, treat that file as the category contract.
-- If no preset exists, read [references/category-design.md](references/category-design.md), create a dated draft configuration, validate it, and record unresolved category choices before the formal run.
+- If no preset exists, use `$cpg-category-planner` to research the channel landscape and create a draft plan. Do not begin the formal run until the configuration records `approval.status: approved` with an approver and date.
 - Do not silently reuse coffee sources, targets, or packaging assumptions for another category.
 
 ## Choose the mode
@@ -42,5 +42,5 @@ Use `定期更新` for changing sources. Never imply permanent completeness.
 
 ## One-command runner
 
-Run `scripts/run_category.sh --config <category.yaml> [workspace]`. Live Lark writes require `--write-lark`. The runner does not authorize paid enrichment, personal contact lookup, CRM contact creation, or outreach.
+Run `scripts/run_category.sh --config <category.yaml> [workspace]`. The runner rejects draft/unapproved configurations. Live Lark writes require `--write-lark`. The runner does not authorize paid enrichment, personal contact lookup, CRM contact creation, or outreach.
 

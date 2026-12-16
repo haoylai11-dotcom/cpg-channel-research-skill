@@ -12,9 +12,39 @@ Included presets: coffee, pet food, and tea. The repository contains no API keys
 git clone https://github.com/haoylai11-dotcom/cpg-channel-research-skill.git
 mkdir -p ~/.codex/skills
 cp -R cpg-channel-research-skill/cpg-channel-research ~/.codex/skills/
+cp -R cpg-channel-research-skill/cpg-category-planner ~/.codex/skills/
 ```
 
-Restart Codex, then use `$cpg-channel-research` in chat or run a whole category from the command line.
+Restart Codex. Use `$cpg-category-planner` to design a new category, then `$cpg-channel-research` to execute an approved plan.
+
+## Plan a new category before execution
+
+```bash
+./plan-category.sh --category "functional beverages" --geography "United States" ./workspace
+```
+
+This performs limited channel reconnaissance and creates:
+
+```text
+category-plans/<category>/channel-plan.md
+category-plans/<category>/category.draft.yaml
+category-plans/<category>/source-reconnaissance.csv
+```
+
+Review the plan, sources, boundaries, costs, packaging definition, and omitted channels. If approved, update its YAML approval block:
+
+```yaml
+approval:
+  status: approved
+  approved_by: "your name or team"
+  approved_at: "YYYY-MM-DD"
+```
+
+The execution runner rejects draft plans. After approval:
+
+```bash
+./run-category.sh --config ./workspace/category-plans/<category>/category.draft.yaml ./workspace
+```
 
 ## Run a category with one command
 
@@ -83,6 +113,7 @@ The public release supplies the agent workflow and batching contract. A live des
 ## Contents
 
 - `cpg-channel-research/SKILL.md` — generic skill entry point
+- `cpg-category-planner/SKILL.md` — pre-research channel planning and approval gate
 - `cpg-channel-research/categories/` — category contracts
 - `cpg-channel-research/references/channel-framework.md` — reusable channel types
 - `cpg-channel-research/references/research-policy.md` — evidence, grading, routing, and safety

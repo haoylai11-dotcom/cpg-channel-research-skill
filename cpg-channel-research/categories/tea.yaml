@@ -1,4 +1,8 @@
 schema_version: 1
+approval:
+  status: approved
+  approved_by: repository-maintainers
+  approved_at: "2026-12-16"
 category: tea
 display_name: Tea
 target_products:

@@ -1,0 +1,5 @@
+interface:
+  display_name: "CPG Category Planner"
+  short_description: "Design and approve channels before CPG research"
+  default_prompt: "Use $cpg-category-planner to research this CPG category's channel landscape and produce a draft plan and category YAML for human approval."
+

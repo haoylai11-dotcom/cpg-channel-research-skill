@@ -14,6 +14,7 @@ Examples:
 Options:
   --config FILE  Required category contract.
   --write-lark   Opt in to a final batched write to configured Lark tables.
+  --dry-run      Validate inputs and print the intended Codex command.
   -h, --help     Show help.
 
 Paid enrichment, personal contact lookup, CRM contact creation, and outreach
@@ -26,6 +27,7 @@ skill_dir=$(CDPATH= cd -- "$script_dir/.." && pwd)
 config=""
 workspace=""
 write_lark=false
+dry_run=false
 
 while (($#)); do
   case "$1" in
@@ -35,6 +37,7 @@ while (($#)); do
       config="$1"
       ;;
     --write-lark) write_lark=true ;;
+    --dry-run) dry_run=true ;;
     -h|--help) usage; exit 0 ;;
     -*) echo "Unknown option: $1" >&2; usage >&2; exit 2 ;;
     *)
@@ -59,6 +62,25 @@ command -v codex >/dev/null 2>&1 || { echo "Codex CLI was not found on PATH." >&
 config=$(CDPATH= cd -- "$(dirname -- "$config")" && pwd)/$(basename -- "$config")
 workspace=$(CDPATH= cd -- "$workspace" && pwd)
 
+if ! awk '
+  /^approval:[[:space:]]*$/ { in_approval=1; next }
+  in_approval && /^[^[:space:]]/ { in_approval=0 }
+  in_approval && /^[[:space:]]+status:[[:space:]]*approved([[:space:]]*#.*)?$/ { approved=1 }
+  in_approval && /^[[:space:]]+approved_by:/ {
+    value=$0; sub(/^[^:]+:[[:space:]]*/, "", value); sub(/[[:space:]]*#.*/, "", value); gsub(/[[:space:]"]/, "", value)
+    if (length(value) > 0) approver=1
+  }
+  in_approval && /^[[:space:]]+approved_at:/ {
+    value=$0; sub(/^[^:]+:[[:space:]]*/, "", value); sub(/[[:space:]]*#.*/, "", value); gsub(/[[:space:]"]/, "", value)
+    if (value ~ /^[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]$/) date=1
+  }
+  END { exit (approved && approver && date) ? 0 : 1 }
+' "$config"; then
+  echo "Category plan is not approved: $config" >&2
+  echo "Review the planner outputs, then set status=approved and fill approved_by plus an ISO approved_at date." >&2
+  exit 3
+fi
+
 if [[ "$write_lark" == true ]]; then
   destination_instruction="The user explicitly selected live Lark write mode. Validate the workspace .env and schema mapping, finish all local computation, perform a dry-run, batch-write company/partner research rows only, and do one aggregate readback. Do not create CRM contacts."
 else
@@ -75,6 +97,11 @@ $destination_instruction
 Do not spend Apollo, Apify, or other paid credits; do not collect personal contact data; do not create CRM contacts; and do not send outreach. Preserve completed outputs and report the exact authorization needed if one of those becomes necessary.
 EOF
 )
+
+if [[ "$dry_run" == true ]]; then
+  printf 'Config: %s\nWorkspace: %s\nWrite Lark: %s\nPrompt: %s\n' "$config" "$workspace" "$write_lark" "$prompt"
+  exit 0
+fi
 
 exec codex exec --approve-for-me --sandbox workspace-write --skip-git-repo-check --cd "$workspace" "$prompt"
 

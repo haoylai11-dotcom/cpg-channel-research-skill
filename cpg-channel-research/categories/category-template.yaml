@@ -1,4 +1,8 @@
 schema_version: 1
+approval:
+  status: draft
+  approved_by: ""
+  approved_at: ""
 category: replace-me
 display_name: Replace Me
 target_products: []

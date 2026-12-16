@@ -44,6 +44,7 @@ cd cpg-channel-research-skill
 
 mkdir -p ~/.codex/skills
 cp -R cpg-channel-research ~/.codex/skills/
+cp -R cpg-category-planner ~/.codex/skills/
 ```
 
 重新打开 Codex，使它重新读取 Skill 目录。
@@ -52,6 +53,7 @@ cp -R cpg-channel-research ~/.codex/skills/
 
 ```bash
 ls ~/.codex/skills/cpg-channel-research
+ls ~/.codex/skills/cpg-category-planner
 ```
 
 以后更新：
@@ -61,6 +63,8 @@ cd cpg-channel-research-skill
 git pull
 rm -rf ~/.codex/skills/cpg-channel-research
 cp -R cpg-channel-research ~/.codex/skills/
+rm -rf ~/.codex/skills/cpg-category-planner
+cp -R cpg-category-planner ~/.codex/skills/
 ```
 
 `rm -rf` 这一行只删除已经安装的该 Skill 文件夹，不要修改成更宽泛的路径。
@@ -112,6 +116,47 @@ mkdir -p ~/cpg-research-workspace
 5. 输出渠道文件、跨渠道去重和总结。
 
 如果遇到登录、CAPTCHA、访问权限、法律风险判断或付费工具需求，它会保存已完成结果并说明阻塞原因。
+
+## 5A. 新品类必须先做渠道规划
+
+咖啡、Pet Food 和 Tea 已经有审核通过的内置配置。其他新品类先运行规划器，不要直接正式抓名单。
+
+例如规划 Functional Beverages：
+
+```bash
+./plan-category.sh \
+  --category "functional beverages" \
+  --geography "United States" \
+  ~/cpg-research-workspace
+```
+
+规划器只做小样本渠道侦察，输出：
+
+```text
+category-plans/functional-beverages/
+├── channel-plan.md
+├── category.draft.yaml
+└── source-reconnaissance.csv
+```
+
+先检查渠道是否合理、来源是否可访问、包装定义是否正确、完成边界是否明确、是否有付费或登录风险。确认后编辑 YAML：
+
+```yaml
+approval:
+  status: approved
+  approved_by: "你的姓名或团队"
+  approved_at: "YYYY-MM-DD"
+```
+
+然后才正式运行：
+
+```bash
+./run-category.sh \
+  --config ~/cpg-research-workspace/category-plans/functional-beverages/category.draft.yaml \
+  ~/cpg-research-workspace
+```
+
+未批准的 `draft` 配置会被运行器拒绝，因此不会出现“计划还没看就开始全量调研”的情况。
 
 ## 6. 在 Codex 对话里使用
 
@@ -188,6 +233,10 @@ cp cpg-channel-research/categories/category-template.yaml \
 
 ```yaml
 schema_version: 1
+approval:
+  status: draft
+  approved_by: ""
+  approved_at: ""
 category: snacks
 display_name: Snacks
 
@@ -220,6 +269,8 @@ channels:
 ```
 
 每条渠道必须有明确边界。不要只写“搜索所有品牌”，也不要把“找到 20 家”当成完成条件。
+
+人工检查后，将 `approval.status` 改为 `approved`，并填写审批人和日期；否则正式运行器会拒绝执行。
 
 然后运行：
 
